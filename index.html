@@ -3,71 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#14151c">
+<meta name="theme-color" content="#1b3a70">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hábitos">
 <title>Hábitos</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#14151c;--s1:#1d1f29;--s2:#292c3a;--tx:#eceef6;--mu:#8a8fa6;--ac:#8b9cff;--ok:#5ee0a0;--bad:#ff7a90}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--tx);font-family:'Bricolage Grotesque',system-ui,sans-serif}
-#root{max-width:520px;margin:0 auto;min-height:100vh;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 96px}
+:root{color-scheme:light;--bg:#fffdf7;--ink:#17233f;--mu:#5c6780;--line:#e6e8ee;--soft:#f0f3f8;--sky:#1673c9;--sun:#ffc930;--bad:#c22744}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 'Gabarito',system-ui,sans-serif}
+#root{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 110px);overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
-button{background:none;border:0;cursor:pointer}
-h1{font-size:26px;font-weight:800;margin:0;text-transform:capitalize}
-h2{font-size:15px;font-weight:600;color:var(--mu);margin:22px 0 8px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
-.nav{display:flex;gap:6px;align-items:center}
-.ib{width:36px;height:36px;border-radius:12px;background:var(--s1);font-size:18px}
-.card{background:var(--s1);border-radius:18px;padding:14px;margin-bottom:10px}
-.row{display:flex;align-items:center;gap:12px;background:var(--s1);border-radius:18px;padding:12px 14px;margin-bottom:8px;border-left:5px solid var(--c)}
-.row .nm{flex:1;min-width:0}
-.row .nm b{display:block;font-weight:600;font-size:16px}
-.row .nm small{color:var(--mu);font-size:13px}
-.row.done .nm b{text-decoration:line-through;opacity:.55}
-.chk{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--c);display:grid;place-items:center;font-size:20px;color:#0d1a13;flex:none}
-.chk.on{background:var(--c)}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{width:34px;height:34px;border-radius:50%;background:var(--s2);font-size:18px}
-.qty span{min-width:46px;text-align:center;font-weight:600}
-.bar{height:6px;border-radius:3px;background:var(--s2);margin-top:6px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:3px;background:var(--c);transition:width .3s}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:#191b24;display:flex;justify-content:center;padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 8px);border-top:1px solid var(--s2)}
-.tabs div{display:flex;width:100%;max-width:520px}
-.tabs button{flex:1;padding:10px 0;color:var(--mu);font-size:13px;font-weight:600;border-radius:12px}
-.tabs button.on{color:var(--tx);background:var(--s2)}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.grid .h{text-align:center;color:var(--mu);font-size:12px;padding:4px 0}
-.cell{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:14px;background:var(--s1)}
-.cell.sel{outline:2px solid var(--tx)}
-.cell.td{font-weight:800}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.stats .card{margin:0;text-align:center}
-.stats b{display:block;font-size:26px;font-weight:800}
-.stats small{color:var(--mu);font-size:12px}
-.chart{display:flex;align-items:flex-end;gap:4px;height:110px}
-.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center;gap:4px}
-.chart i{width:100%;border-radius:5px 5px 2px 2px;background:var(--ac);min-height:3px}
-.chart small{font-size:10px;color:var(--mu)}
-.btn{background:var(--ac);color:#10131f;font-weight:800;border-radius:14px;padding:13px 18px;width:100%}
-.btn.g{background:var(--s2);color:var(--tx);font-weight:600}
-.btn.r{background:none;color:var(--bad);font-weight:600}
-.form{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 40px}
-.form>div{max-width:520px;margin:0 auto}
-label{display:block;color:var(--mu);font-size:14px;margin:16px 0 6px}
-input[type=text],input[type=number],select{width:100%;background:var(--s1);border:1.5px solid var(--s2);border-radius:12px;padding:12px;outline:none}
-input:focus,select:focus{border-color:var(--ac)}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{min-width:40px;height:40px;padding:0 12px;border-radius:12px;background:var(--s1);font-weight:600}
-.chip.on{background:var(--ac);color:#10131f}
-.sw{width:36px;height:36px;border-radius:50%;border:3px solid transparent}
-.sw.on{border-color:var(--tx)}
-.two{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.fab{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 78px);width:56px;height:56px;border-radius:50%;background:var(--ac);color:#10131f;font-size:32px;font-weight:600;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:5}
-.empty{text-align:center;color:var(--mu);padding:40px 10px}
-.empty .btn{margin-top:14px;width:auto}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1{font-size:44px;line-height:1.05;font-weight:800;margin:0}
+h2{font-size:20px;font-weight:700;margin:28px 0 12px}
+p{color:var(--mu);font-size:15px}
+.pad{padding:0 16px}
+/* cabecera con paisaje */
+.scene{position:relative;color:#fff;overflow:hidden;background:#1b3a70}
+.scene svg.land{display:block;width:100%;height:auto}
+.scene .txt{position:absolute;left:20px;right:20px;top:calc(env(safe-area-inset-top,0px) + 14px)}
+.scene .txt>div{font-size:17px}
+.scene .big{font-size:19px;font-weight:700;margin-top:4px}
+.sun{transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+.fade{transition:opacity .9s}
+.tree{transition:transform .6s cubic-bezier(.3,1.7,.5,1)}
+.head{padding:calc(env(safe-area-inset-top,0px) + 24px) 20px 24px;background:var(--h);color:var(--hc,#fff)}
+.head .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.head h1{font-size:36px}
+.head .sub{font-size:17px;margin-top:4px}
+.nav{display:flex;gap:8px}
+.ib{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.22);font-size:24px;line-height:1;flex:none}
+/* semana */
+.week{display:flex;align-items:center;gap:2px;padding:14px 8px 6px}
+.week .ar{width:28px;height:52px;font-size:24px;color:var(--mu);flex:none}
+.wd{flex:1;display:grid;justify-items:center;gap:5px;font-size:14px;color:var(--mu);padding:4px 0;border-radius:14px}
+.wd.sel{background:var(--ink);color:#fff}
+.disc{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;color:var(--ink);
+ background:linear-gradient(to top,var(--sun) var(--p),var(--dk,var(--soft)) var(--p))}
+.back{display:block;margin:4px auto 0;padding:9px 18px;min-height:40px;border-radius:20px;background:var(--soft);font-weight:700;font-size:15px}
+/* hábitos: bloques que se llenan */
+.list{display:grid;gap:10px;margin-top:12px}
+.row{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:76px;padding:10px 14px;border-radius:24px;overflow:hidden;text-align:left;
+ background:color-mix(in srgb,var(--c) 24%,#fff);transition:transform .12s}
+.row::before{content:'';position:absolute;inset:0;background:var(--c);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .5s cubic-bezier(.3,1,.4,1)}
+.row>*{position:relative}
+button.row:active{transform:scale(.97)}
+.em{width:52px;height:52px;border-radius:18px;background:#fff;display:grid;place-items:center;font-size:28px;flex:none}
+.nm{flex:1}
+.nm b{display:block;font-weight:700;font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+.nm small{font-size:15px}
+.chk{border:3px solid color-mix(in srgb,var(--c) 75%,var(--ink));width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.chk svg{transform:scale(0);transition:transform .35s cubic-bezier(.3,1.9,.5,1)}
+.on>.chk{border-color:var(--ink);background:var(--ink)}.on>.chk svg{transform:none}
+.qty{display:flex;gap:6px}
+.qty button{width:44px;height:44px;border-radius:50%;background:#fff;font-size:24px;font-weight:700;line-height:1}
+.qty button:active{transform:scale(.9)}
+.qty .full{background:var(--ink);color:#fff}
+.pc{font-size:22px;font-weight:800}
+/* barra inferior */
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 6px calc(env(safe-area-inset-bottom,0px) + 8px);z-index:5}
+.tabs div{display:flex;align-items:center;width:100%;max-width:520px}
+.t{flex:1;display:grid;justify-items:center;gap:2px;padding:4px 0;color:var(--mu);font-size:13px;font-weight:600}
+.t.on{color:var(--sky)}
+.fab{width:60px;height:60px;margin:-26px 4px 0;border-radius:50%;background:var(--sun);display:grid;place-items:center;flex:none;box-shadow:0 0 0 6px #fff}
+/* calendario */
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:18px}
+.grid .h{text-align:center;color:var(--mu);font-size:14px;font-weight:600}
+.cell{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:600;background:linear-gradient(to top,var(--f) var(--p),var(--soft) var(--p))}
+.cell.td{box-shadow:0 0 0 3px var(--ink)}
+.key{display:flex;gap:18px;font-size:15px;color:var(--mu);margin-top:20px}
+.key span{display:flex;gap:7px;align-items:center}.key i{width:18px;height:18px;border-radius:50%}
+/* estadísticas */
+.streak{display:flex;align-items:flex-end;gap:12px;margin-top:14px}
+.streak b{font-size:104px;line-height:.8;font-weight:800}
+.streak span{font-size:20px;font-weight:700;line-height:1.15}
+.facts{display:flex;gap:28px;margin-top:22px;font-size:16px}.facts b{font-size:24px;font-weight:800;display:block;line-height:1.1}
+.chart{display:flex;gap:5px;height:150px}
+.chart div{flex:1;display:flex;flex-direction:column;gap:6px;align-items:center}
+.chart u{flex:1;width:100%;border-radius:9px;background:var(--soft);display:flex;align-items:flex-end;overflow:hidden}
+.chart i{width:100%;border-radius:9px}
+.chart small{font-size:13px;color:var(--mu)}
+/* formulario */
+.btn{background:var(--ink);color:#fff;font-weight:700;font-size:17px;border-radius:20px;padding:15px 20px;width:100%}
+.btn.g{background:var(--soft);color:var(--ink)}
+.btn.r{background:none;color:var(--bad)}
+.form{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto}
+.form>div{max-width:520px;margin:0 auto;padding-bottom:40px}
+.prev{display:flex;align-items:center;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 26px) 20px 26px;background:var(--c);transition:background .3s}
+.prev .em{width:76px;height:76px;border-radius:26px;font-size:42px}
+.prev h1{font-size:30px;overflow-wrap:anywhere}
+label{display:block;font-weight:700;font-size:16px;margin:22px 0 8px}
+input[type=text],input[type=number],select{width:100%;min-height:50px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px;outline:none}
+input:focus,select:focus{border-color:var(--sky)}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{min-width:44px;height:44px;padding:0 14px;border-radius:16px;background:var(--soft);font-weight:600}
+.chip.d{flex:1;padding:0;min-width:0}
+.chip.on{background:var(--ink);color:#fff}
+.chip.e{padding:0;font-size:22px}.chip.e.on{background:var(--c)}
+.sw{width:44px;height:44px;border-radius:50%;border:4px solid var(--bg)}
+.sw.on{box-shadow:0 0 0 3px var(--ink)}
+.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.empty{text-align:center;color:var(--mu);padding:28px 10px;font-size:17px}
+.empty .btn{margin-top:16px;width:auto}
+/* confeti al completar el día */
+.party{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.party i{position:absolute;top:-20px;width:11px;height:16px;border-radius:3px;animation:fall 1.9s cubic-bezier(.3,.2,.7,1) both}
+@keyframes fall{to{transform:translateY(105vh) rotate(620deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}.party{display:none}}
 </style>
 </head>
 <body>
@@ -89,13 +134,36 @@ const EMOJIS=['🦷','💧','🏃','🏋️','🧘','🚶','😴','🛏️','�
 const lastEmoji=v=>{v=v.trim();if(!v)return '';const a=(window.Intl&&Intl.Segmenter)?[...new Intl.Segmenter().segment(v)].map(x=>x.segment):Array.from(v);return a[a.length-1]};
 const catName=id=>(CATS.find(c=>c[0]===id)||[0,'Otros'])[1];
 
-function Ring({p,size=56}){
-  const r=size/2-5,c=2*Math.PI*r,h=size/2;
-  return <svg width={size} height={size}>
-    <circle cx={h} cy={h} r={r} fill="none" stroke="var(--s2)" strokeWidth="5"/>
-    <circle cx={h} cy={h} r={r} fill="none" stroke={p>=1?'var(--ok)':'var(--ac)'} strokeWidth="5" strokeLinecap="round"
-      strokeDasharray={c} strokeDashoffset={c*(1-p)} transform={`rotate(-90 ${h} ${h})`} style={{transition:'stroke-dashoffset .4s'}}/>
-    <text x={h} y={h+5} textAnchor="middle" fill="var(--tx)" fontSize="14" fontWeight="700">{Math.round(p*100)}%</text>
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+/* Paisaje: el sol sube con el progreso y cada hábito cumplido es un árbol de su color */
+const ground=x=>236-16*Math.sin(x/390*Math.PI*1.15+.25);
+const GROUND='M0 290V'+ground(0)+[...Array(40)].map((_,i)=>'L'+(i+1)*10+' '+ground((i+1)*10).toFixed(1)).join('')+'V290Z';
+function Land({p,items}){
+  const n=items.length,k=Math.min(.74,5.4/Math.max(n,1));
+  return <svg className="land" viewBox="0 48 390 212" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1" x2="0" y2="1"><stop stopColor="#1b3a70"/><stop offset=".55" stopColor="#4a6fa5"/><stop offset=".85" stopColor="#ff9d7e"/></linearGradient>
+      <linearGradient id="g2" x2="0" y2="1"><stop stopColor="#1268bd"/><stop offset=".85" stopColor="#8fd8ff"/></linearGradient>
+    </defs>
+    <rect width="390" height="270" fill="url(#g1)"/>
+    <rect className="fade" width="390" height="270" fill="url(#g2)" style={{opacity:p}}/>
+    <g className="sun" style={{transform:`translate(308px,${196-92*p}px)`}}>
+      <circle r="62" fill="#ffe08a" opacity=".22"/><circle r="47" fill="#ffe08a" opacity=".35"/><circle r="33" fill="#ffc930"/>
+    </g>
+    <g fill="#fff" opacity=".85" transform="translate(6 -14)"><path d="M196 122h50a11 11 0 00-6-20 17 17 0 00-32-3 12 12 0 00-12 23z"/></g>
+    <path d="M0 270V188Q60 150 120 182T250 172T390 178V270Z" fill="#4f9bb8"/>
+    <path d="M0 270V214Q90 176 190 208T390 192V270Z" fill="#37a07f"/>
+    <path d={GROUND} fill="#5cbf6a"/>
+    <path className="fade" d="M0 270V188Q60 150 120 182T250 172T390 178V270Z" fill="#17305e" style={{opacity:.5*(1-p)}}/>
+    {items.map((t,i)=>{const x=390*(i+.5)/n;
+      return <g key={t.id} transform={`translate(${x} ${ground(x)+6}) scale(${k})`}>
+        <g className="tree" style={{transform:`scale(${t.on?0:1})`}}><path d="M0 0V-12M0-7q-9 0-10-8 9 0 10 8M0-9q8-1 9-9-9 1-9 9" fill="#1f6b45" stroke="#1f6b45" strokeWidth="2.5" strokeLinecap="round"/></g>
+        <g className="tree" style={{transform:`scale(${t.on?1:0})`}}>
+          <ellipse cx="-8" cy="1" rx="22" ry="4" fill="#2f8f55"/>
+          <path d="M-3 1L-2-30H2L4 1Z" fill="#6b4630"/>
+          <path d="M0-74c14 0 19 11 18 19 8 6 5 24-10 24H-9c-15 0-18-17-9-24-1-9 5-19 18-19z" fill={t.c}/>
+          <path d="M-14-66c-5 4-5 9-4 11-9 7-6 24 9 24H8c3 0 6-1 8-2-20 1-34-12-30-33z" fill="#17233f" opacity=".16"/>
+        </g></g>})}
   </svg>;
 }
 
@@ -104,8 +172,9 @@ function Form({h,onSave,onDel,onClose,isNew}){
   const set=(k,v)=>setF(x=>({...x,[k]:v}));
   const tog=d=>set('days',f.days.includes(d)?f.days.filter(x=>x!==d):[...f.days,d]);
   const ok=f.name.trim()&&f.days.length&&(f.goal===0||f.goal>0);
-  return <div className="form"><div>
-    <h1 style={{textTransform:'none'}}>{isNew?'Nuevo hábito':'Editar hábito'}</h1>
+  return <div className="form" style={{'--c':f.color}}><div>
+    <div className="prev"><span className="em">{f.emoji||'🔹'}</span><h1>{f.name.trim()||(isNew?'Nuevo hábito':'Editar hábito')}</h1></div>
+    <div className="pad">
     <label>Nombre</label>
     <input type="text" value={f.name} onChange={e=>set('name',e.target.value)} placeholder="Ej. Beber agua"/>
     <label>Emoji</label>
@@ -113,13 +182,13 @@ function Form({h,onSave,onDel,onClose,isNew}){
       <input type="text" value={f.emoji} onChange={e=>set('emoji',lastEmoji(e.target.value))} style={{width:72,textAlign:'center',fontSize:26}}/>
       <small style={{color:'var(--mu)'}}>Escribe uno con el teclado o elige abajo</small>
     </div>
-    <div className="chips" style={{marginTop:8}}>{EMOJIS.map(e=><button key={e} className={'chip'+(f.emoji===e?' on':'')} style={{fontSize:20,padding:0}} onClick={()=>set('emoji',e)}>{e}</button>)}</div>
+    <div className="chips" style={{marginTop:8}}>{EMOJIS.map(e=><button key={e} className={'chip e'+(f.emoji===e?' on':'')} onClick={()=>set('emoji',e)}>{e}</button>)}</div>
     <label>Categoría</label>
     <select value={f.cat} onChange={e=>set('cat',e.target.value)}>{CATS.map(c=><option key={c[0]} value={c[0]}>{c[1]}</option>)}</select>
     <label>Color</label>
-    <div className="chips">{COLS.map(c=><button key={c} className={'sw'+(f.color===c?' on':'')} style={{background:c}} onClick={()=>set('color',c)}/>)}</div>
+    <div className="chips">{COLS.map(c=><button key={c} aria-label={'Color '+(COLS.indexOf(c)+1)} className={'sw'+(f.color===c?' on':'')} style={{background:c}} onClick={()=>set('color',c)}/>)}</div>
     <label>Días de la semana</label>
-    <div className="chips">{DI.map((d,i)=><button key={d} className={'chip'+(f.days.includes(d)?' on':'')} onClick={()=>tog(d)}>{DL[i]}</button>)}</div>
+    <div className="chips">{DI.map((d,i)=><button key={d} className={'chip d'+(f.days.includes(d)?' on':'')} onClick={()=>tog(d)}>{DL[i]}</button>)}</div>
     <label>Tipo</label>
     <div className="chips">
       <button className={'chip'+(f.goal===0?' on':'')} onClick={()=>set('goal',0)}>Hecho / no hecho</button>
@@ -135,6 +204,7 @@ function Form({h,onSave,onDel,onClose,isNew}){
       <button className="btn g" onClick={onClose}>Cancelar</button>
       {!isNew&&<button className="btn r" onClick={onDel}>Eliminar hábito</button>}
     </div>
+    </div>
   </div></div>;
 }
 
@@ -146,6 +216,7 @@ function App(){
   const [day,setDay]=useState(today);
   const [month,setMonth]=useState(today.slice(0,7));
   const [edit,setEdit]=useState(null);
+  const [party,setParty]=useState(0);
   useEffect(()=>{localStorage.setItem('hb_habits',JSON.stringify(habits))},[habits]);
   useEffect(()=>{localStorage.setItem('hb_logs',JSON.stringify(logs))},[logs]);
 
@@ -154,6 +225,13 @@ function App(){
   const act=(h,s)=>h.created<=s&&h.days.includes(pd(s).getDay());
   const stat=s=>{const hs=habits.filter(h=>act(h,s));return{t:hs.length,n:hs.filter(h=>isDone(h,s)).length}};
   const setVal=(s,id,v)=>setLogs(l=>({...l,[s]:{...l[s],[id]:Math.max(0,v)}}));
+
+  /* Marca un hábito y lanza confeti si con él se completa el día */
+  const mark=(h,v)=>{
+    const st=stat(day),g=h.goal||1;
+    if(!isDone(h,day)&&v>=g&&st.n+1===st.t)setParty(Date.now());
+    setVal(day,h.id,v);
+  };
 
   const streaks=useMemo(()=>{
     if(!habits.length)return{cur:0,best:0};
@@ -187,39 +265,49 @@ function App(){
 
   /* ---------- HOY ---------- */
   const Hoy=()=>{
-    const list=habits.filter(h=>act(h,day));
-    const st=stat(day);
+    const list=CATS.flatMap(c=>habits.filter(h=>act(h,day)&&h.cat===c[0]));
+    const st=stat(day),left=st.t-st.n;
     const label=pd(day).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
-    const groups=CATS.map(c=>[c[1],list.filter(h=>h.cat===c[0])]).filter(g=>g[1].length);
+    const mon=addD(day,-((pd(day).getDay()+6)%7));
+    const msg=!st.t?'':!left?'¡Día completo!':left===1?'Te queda 1 hábito':'Te quedan '+left+' hábitos';
     return <>
-      <div className="top">
-        <div><h1>{day===today?'Hoy':label.split(',')[0]}</h1><small style={{color:'var(--mu)'}}>{label}</small></div>
-        <Ring p={st.t?st.n/st.t:0}/>
+      <div className="scene">
+        <Land p={st.t?st.n/st.t:0} items={list.map(h=>({id:h.id,c:h.color,on:isDone(h,day)}))}/>
+        <div className="txt">
+          <h1>{day===today?'Hoy':cap(label.split(',')[0])}</h1>
+          <div>{day===today?label:label.split(', ')[1]}</div>
+          {msg&&<div className="big">{msg}</div>}
+        </div>
       </div>
-      <div className="nav" style={{marginBottom:6}}>
-        <button className="ib" onClick={()=>setDay(addD(day,-1))}>‹</button>
-        <button className="ib" style={{width:'auto',padding:'0 14px',fontSize:14}} onClick={()=>setDay(today)}>Ir a hoy</button>
-        <button className="ib" onClick={()=>setDay(addD(day,1))}>›</button>
+      <div className="week">
+        <button className="ar" aria-label="Semana anterior" onClick={()=>setDay(addD(day,-7))}>‹</button>
+        {DL.map((l,i)=>{const s=addD(mon,i),x=stat(s);
+          return <button key={i} className={'wd'+(s===day?' sel':'')} aria-label={pd(s).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})} aria-pressed={s===day} onClick={()=>setDay(s)}>
+            {l}<span className="disc" style={{'--p':(x.t?100*x.n/x.t:0)+'%','--dk':s===day?'#fff':undefined}}>{pd(s).getDate()}</span></button>})}
+        <button className="ar" aria-label="Semana siguiente" onClick={()=>setDay(addD(day,7))}>›</button>
       </div>
-      {!habits.length&&<div className="empty">Todavía no tienes hábitos.<br/><button className="btn" onClick={()=>setEdit(newH())}>Crear el primero</button></div>}
-      {habits.length>0&&!list.length&&<div className="empty">No hay hábitos programados para este día.</div>}
-      {groups.map(([name,hs])=><div key={name}>
-        <h2>{name}</h2>
-        {hs.map(h=>{
+      {day!==today&&<button className="back" onClick={()=>setDay(today)}>Ir a hoy</button>}
+      <div className="pad">
+        {!habits.length&&<div className="empty">Cada hábito que cumplas hará crecer un árbol y subir el sol.<br/><button className="btn" onClick={()=>setEdit(newH())}>Crear el primero</button></div>}
+        {habits.length>0&&!list.length&&<div className="empty">No hay hábitos programados para este día.</div>}
+        <div className="list">{list.map(h=>{
           const v=val(day,h.id),d=isDone(h,day);
-          return <div key={h.id} className={'row'+(d?' done':'')} style={{'--c':h.color}}>
-            {h.goal>0?<>
-              <div className="nm"><b>{h.emoji||'🔹'} {h.name}</b><div className="bar"><i style={{width:Math.min(100,100*v/h.goal)+'%'}}/></div></div>
-              <div className="qty">
-                <button onClick={()=>setVal(day,h.id,v-h.step)}>−</button>
-                <span>{v}/{h.goal} {h.unit}</span>
-                <button onClick={()=>setVal(day,h.id,v+h.step)}>+</button>
-              </div></>:<>
-              <div className="nm"><b>{h.emoji||'🔹'} {h.name}</b></div>
-              <button className={'chk'+(d?' on':'')} style={{'--c':h.color}} onClick={()=>setVal(day,h.id,d?0:1)}>{d?'✓':''}</button></>}
-          </div>;
-        })}
-      </div>)}
+          return h.goal>0?
+            <div key={h.id} className="row" style={{'--c':h.color,'--p':Math.min(1,v/h.goal)}}>
+              <span className="em">{h.emoji||'🔹'}</span>
+              <span className="nm"><b>{h.name}</b><small>{v} de {h.goal} {h.unit}</small></span>
+              <span className="qty">
+                <button aria-label={'Restar en '+h.name} onClick={()=>setVal(day,h.id,v-h.step)}>−</button>
+                <button className={d?'full':''} aria-label={'Sumar en '+h.name} onClick={()=>mark(h,v+h.step)}>+</button>
+              </span>
+            </div>:
+            <button key={h.id} className={'row'+(d?' on':'')} aria-pressed={d} style={{'--c':h.color,'--p':d?1:0}} onClick={()=>mark(h,d?0:1)}>
+              <span className="em">{h.emoji||'🔹'}</span>
+              <span className="nm"><b>{h.name}</b><small>{catName(h.cat)}</small></span>
+              <span className="chk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l5 5L19 7"/></svg></span>
+            </button>;
+        })}</div>
+      </div>
     </>;
   };
 
@@ -228,21 +316,25 @@ function App(){
     const [y,m]=month.split('-').map(Number);
     const off=(new Date(y,m-1,1).getDay()+6)%7, n=new Date(y,m,0).getDate();
     const go=k=>{const d=new Date(y,m-1+k,1);setMonth(d.getFullYear()+'-'+pad(d.getMonth()+1))};
-    const cells=[];
+    const cells=[];let full=0;
     for(let i=0;i<off;i++)cells.push(<div key={'e'+i}/>);
     for(let d=1;d<=n;d++){
-      const s=month+'-'+pad(d),st=stat(s),r=st.t?st.n/st.t:null;
-      const bg=r==null?'var(--s1)':r>=1?'var(--ok)':r>0?'rgba(139,156,255,'+(0.15+0.5*r)+')':'var(--s1)';
-      cells.push(<button key={d} className={'cell'+(s===day?' sel':'')+(s===today?' td':'')}
-        style={{background:bg,color:r>=1?'#0d1a13':'var(--tx)'}} onClick={()=>{setDay(s);setTab('hoy')}}>{d}</button>);
+      const s=month+'-'+pad(d),st=stat(s),r=st.t?st.n/st.t:0;
+      if(r>=1)full++;
+      cells.push(<button key={d} className={'cell'+(s===today?' td':'')} aria-label={d+': '+st.n+' de '+st.t+' hábitos'}
+        style={{'--p':100*r+'%','--f':r>=1?'var(--sun)':'#a9d8fb'}} onClick={()=>{setDay(s);setTab('hoy')}}>{d}</button>);
     }
     return <>
-      <div className="top">
-        <h1>{pd(month+'-01').toLocaleDateString('es-ES',{month:'long',year:'numeric'})}</h1>
-        <div className="nav"><button className="ib" onClick={()=>go(-1)}>‹</button><button className="ib" onClick={()=>go(1)}>›</button></div>
+      <div className="head" style={{'--h':'var(--sky)'}}>
+        <div className="top"><h1>{cap(pd(month+'-01').toLocaleDateString('es-ES',{month:'long'}))}</h1>
+          <div className="nav"><button className="ib" aria-label="Mes anterior" onClick={()=>go(-1)}>‹</button><button className="ib" aria-label="Mes siguiente" onClick={()=>go(1)}>›</button></div></div>
+        <div className="sub">{y} · {full===1?'1 día completo':full+' días completos'}</div>
       </div>
-      <div className="grid">{DL.map(d=><div key={d} className="h">{d}</div>)}{cells}</div>
-      <p style={{color:'var(--mu)',fontSize:13}}>Verde: día completo. Más claro: a medias. Toca un día para verlo o editarlo.</p>
+      <div className="pad">
+        <div className="grid">{DL.map(d=><div key={d} className="h">{d}</div>)}{cells}</div>
+        <div className="key"><span><i style={{background:'var(--sun)'}}/>Día completo</span><span><i style={{background:'#a9d8fb'}}/>A medias</span></div>
+        <p>Toca un día para verlo o editarlo.</p>
+      </div>
     </>;
   };
 
@@ -251,45 +343,53 @@ function App(){
     const days=[...Array(14)].map((_,i)=>addD(today,i-13));
     const per=habits.map(h=>{let n=0,t=0;for(let i=0;i<30;i++){const s=addD(today,-i);if(act(h,s)){t++;if(isDone(h,s))n++}}return{h,p:t?Math.round(100*n/t):0}});
     return <>
-      <div className="top"><h1>Estadísticas</h1></div>
-      <div className="stats">
-        <div className="card"><b>{streaks.cur}</b><small>racha actual</small></div>
-        <div className="card"><b>{streaks.best}</b><small>mejor racha</small></div>
-        <div className="card"><b>{rate30}%</b><small>últimos 30 días</small></div>
+      <div className="head" style={{'--h':'var(--sun)','--hc':'var(--ink)'}}>
+        <h1>Estadísticas</h1>
+        <div className="streak"><b>{streaks.cur}</b><span>{streaks.cur===1?'día completo':'días completos'}<br/>seguidos</span></div>
+        <div className="facts"><div><b>{streaks.best}</b>mejor racha</div><div><b>{rate30}%</b>últimos 30 días</div></div>
       </div>
-      <h2>Últimos 14 días</h2>
-      <div className="card"><div className="chart">{days.map(s=>{const st=stat(s),r=st.t?st.n/st.t:0;
-        return <div key={s}><i style={{height:Math.max(3,r*80)+'%',background:r>=1?'var(--ok)':'var(--ac)',opacity:st.t?1:.25}}/><small>{pd(s).getDate()}</small></div>})}</div></div>
-      <h2>Cumplimiento por hábito (30 días)</h2>
-      {!per.length&&<div className="empty">Crea hábitos para ver sus estadísticas.</div>}
-      {per.map(({h,p})=><div key={h.id} className="row" style={{'--c':h.color}}>
-        <div className="nm"><b>{h.emoji||'🔹'} {h.name}</b><small>{catName(h.cat)}</small><div className="bar"><i style={{width:p+'%'}}/></div></div>
-        <b>{p}%</b></div>)}
+      <div className="pad">
+        <h2>Últimos 14 días</h2>
+        <div className="chart">{days.map(s=>{const st=stat(s),r=st.t?st.n/st.t:0;
+          return <div key={s}><u><i style={{height:100*r+'%',background:r>=1?'var(--sun)':'#7cc3f5'}}/></u><small>{pd(s).getDate()}</small></div>})}</div>
+        <h2>Cada hábito en 30 días</h2>
+        {!per.length&&<div className="empty">Crea hábitos para ver sus estadísticas.</div>}
+        <div className="list">{per.map(({h,p})=><div key={h.id} className="row" style={{'--c':h.color,'--p':p/100}}>
+          <span className="em">{h.emoji||'🔹'}</span><span className="nm"><b>{h.name}</b><small>{catName(h.cat)}</small></span><span className="pc">{p}%</span></div>)}</div>
+      </div>
     </>;
   };
 
   /* ---------- HÁBITOS ---------- */
   const Manage=()=><>
-    <div className="top"><h1>Hábitos</h1></div>
-    {habits.map(h=><button key={h.id} className="row" style={{'--c':h.color,width:'100%',textAlign:'left'}} onClick={()=>setEdit(h)}>
-      <div className="nm"><b>{h.emoji||'🔹'} {h.name}</b><small>{catName(h.cat)} · {h.days.length===7?'todos los días':DI.map((d,i)=>h.days.includes(d)?DL[i]:'').join('')}{h.goal>0?' · '+h.goal+' '+h.unit:''}</small></div>
-      <span style={{color:'var(--mu)'}}>›</span></button>)}
-    <button className="btn" style={{marginTop:8}} onClick={()=>setEdit(newH())}>Añadir hábito</button>
-    <h2>Copia de seguridad</h2>
-    <div style={{display:'grid',gap:8}}>
-      <button className="btn g" onClick={exp}>Exportar datos</button>
-      <label className="btn g" style={{margin:0,textAlign:'center',cursor:'pointer',color:'var(--tx)'}}>Importar datos<input type="file" accept=".json" onChange={imp} style={{display:'none'}}/></label>
+    <div className="head" style={{'--h':'#1d7a5f'}}><h1>Mis hábitos</h1><div className="sub">Toca uno para cambiarlo</div></div>
+    <div className="pad">
+      <div className="list" style={{marginTop:16}}>{habits.map(h=><button key={h.id} className="row" style={{'--c':h.color}} onClick={()=>setEdit(h)}>
+        <span className="em">{h.emoji||'🔹'}</span>
+        <span className="nm"><b>{h.name}</b><small>{h.days.length===7?'Todos los días':DI.map((d,i)=>h.days.includes(d)?DL[i]:'').filter(Boolean).join(' ')}{h.goal>0?' · '+h.goal+' '+h.unit:''}</small></span>
+        <span style={{fontSize:24}}>›</span></button>)}</div>
+      <button className="btn" style={{marginTop:14}} onClick={()=>setEdit(newH())}>Añadir hábito</button>
+      <h2>Copia de seguridad</h2>
+      <div className="two" style={{gridTemplateColumns:'1fr 1fr'}}>
+        <button className="btn g" onClick={exp}>Exportar</button>
+        <label className="btn g" style={{margin:0,textAlign:'center',cursor:'pointer'}}>Importar<input type="file" accept=".json" onChange={imp} style={{display:'none'}}/></label>
+      </div>
+      <p>Los datos se guardan solo en este navegador. Exporta de vez en cuando por si cambias de móvil.</p>
     </div>
-    <p style={{color:'var(--mu)',fontSize:13}}>Los datos se guardan solo en este navegador. Exporta de vez en cuando por si cambias de móvil.</p>
   </>;
 
+  const Tab=({id,name,d})=><button className={'t'+(tab===id?' on':'')} aria-current={tab===id?'page':undefined} onClick={()=>{setTab(id);scrollTo(0,0)}}>
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>{name}</button>;
   return <>
     {tab==='hoy'&&Hoy()}{tab==='cal'&&Cal()}{tab==='stats'&&Stats()}{tab==='hab'&&Manage()}
-    {!edit&&<button className="fab" aria-label="Añadir hábito" onClick={()=>setEdit(newH())}>+</button>}
     <div className="tabs"><div>
-      {[['hoy','Hoy'],['cal','Calendario'],['stats','Estadísticas'],['hab','Hábitos']].map(t=>
-        <button key={t[0]} className={tab===t[0]?'on':''} onClick={()=>setTab(t[0])}>{t[1]}</button>)}
+      {Tab({id:'hoy',name:'Hoy',d:'M12 8a4 4 0 100 8 4 4 0 000-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19'})}
+      {Tab({id:'cal',name:'Calendario',d:'M6 5h12a2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2M4 10h16M8 3v4M16 3v4'})}
+      <button className="fab" aria-label="Añadir hábito" onClick={()=>setEdit(newH())}><svg width="28" height="28" viewBox="0 0 24 24" stroke="#17233f" strokeWidth="3.4" strokeLinecap="round"><path d="M12 4v16M4 12h16"/></svg></button>
+      {Tab({id:'stats',name:'Progreso',d:'M5 20v-7M12 20V4M19 20v-11'})}
+      {Tab({id:'hab',name:'Hábitos',d:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'})}
     </div></div>
+    {party>0&&<div className="party" key={party} onAnimationEnd={e=>{if(e.target===e.currentTarget.lastChild)setParty(0)}}>{[...Array(36)].map((_,i)=><i key={i} style={{left:(i*37%100)+'%',background:COLS[i%8],animationDelay:(i*53%600)+'ms'}}/>)}<i style={{opacity:0,animationDelay:'.7s'}}/></div>}
     {edit&&<Form h={edit} isNew={!habits.some(x=>x.id===edit.id)} onSave={save} onDel={()=>del(edit)} onClose={()=>setEdit(null)}/>}
   </>;
 }
